@@ -1,0 +1,193 @@
+/**
+ * ============================================================================
+ * TRINITY WEALTHSIM — ADAPTIVE DUAL-THEME STYLESHEET (style.css)
+ * ============================================================================
+ * Implements the "Adaptive Trust Interface" to counter the House Money Effect:
+ *
+ *   1. [data-theme="cozy-retro"] (Phase 1 & 2: Setup & 5-Year Simulation)
+ *      - Warm cream background (#FDFBF7), soft tactile retro borders, vibrant
+ *        90s pixel avatar contrast, approachable light UX for beginners.
+ *
+ *   2. [data-theme="institutional"] (Phase 3 & 4: Diagnostic & Trinity Bridge)
+ *      - Clean institutional white/slate (#FFFFFF / #F4F6F9) paired with
+ *        Trinity Securities Navy (#0F2537) and Crimson (#C8102E), shifting
+ *        the user's mindset from simulation play to serious wealth decisions.
+ * ============================================================================
+ */
+
+:root,
+[data-theme="cozy-retro"] {
+  --bg-page: #FDFBF7;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #F7F2E8;
+  --bg-input: #FFFDF9;
+  --bg-header: rgba(253, 251, 247, 0.96);
+  --border-main: #E0D7C6;
+  --border-strong: #C7BBA5;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #1D4ED8;
+  --accent-secondary: #D97706;
+  --card-shadow: 0 3px 0 #E0D7C6, 0 8px 20px rgba(44, 40, 37, 0.05);
+  --track-ring: #E5DEC9;
+  --disclaimer-bg: #F5EFE2;
+  --disclaimer-border: #D9C7A3;
+  --disclaimer-text: #92400E;
+}
+
+[data-theme="institutional"] {
+  --bg-page: #F4F6F9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #F8FAFC;
+  --bg-input: #FFFFFF;
+  --bg-header: rgba(255, 255, 255, 0.97);
+  --border-main: #DCE3EC;
+  --border-strong: #BAC6D6;
+  --text-primary: #0F2537;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --accent-primary: #0F2537;
+  --accent-primary-hover: #163650;
+  --accent-secondary: #C8102E;
+  --card-shadow: 0 1px 3px rgba(15, 37, 55, 0.06), 0 8px 22px rgba(15, 37, 55, 0.05);
+  --track-ring: #E2E8F0;
+  --disclaimer-bg: #FFFFFF;
+  --disclaimer-border: rgba(200, 16, 46, 0.25);
+  --disclaimer-text: #991B1B;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Adaptive Theme Containers */
+.theme-shell {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.theme-header {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-main);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.theme-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-card-soft {
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-main);
+}
+
+.theme-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.theme-input:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+}
+
+.theme-text-primary {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-btn-primary {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.theme-btn-crimson {
+  background-color: #C8102E;
+  color: #FFFFFF;
+  transition: background-color 0.2s ease;
+}
+
+.theme-btn-crimson:hover:not(:disabled) {
+  background-color: #A60D26;
+}
+
+/* 90s Pixel-Art Crisp Rendering & Retro Bezel Utilities */
+.pixel-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.retro-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(15, 23, 42, 0.025) 2px,
+    rgba(15, 23, 42, 0.025) 4px
+  );
+}
+
+/* Quant Metric Cards (Light-Theme Friendly) */
+.quant-metric-card {
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-main);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.quant-metric-card:hover {
+  border-color: var(--accent-primary);
+}
+
+/* SEC Mandatory Disclaimer Banner */
+.sec-disclaimer-banner {
+  background-color: var(--disclaimer-bg);
+  border-top: 2px solid var(--disclaimer-border);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Subtle Modal Entry Animation */
+@keyframes retroModalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.retro-modal-enter {
+  animation: retroModalPop 0.18s ease-out forwards;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
